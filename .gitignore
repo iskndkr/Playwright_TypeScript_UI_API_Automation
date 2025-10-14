@@ -11,5 +11,3 @@ node_modules/
 .env
 .env.local
 .env.*.local
-
-.claude_code_artifacts/
