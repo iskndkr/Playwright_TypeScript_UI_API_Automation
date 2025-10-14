@@ -1,0 +1,13 @@
+{
+  "searchQueries": {
+    "tshirt": "tshirt",
+    "jeans": "jeans",
+    "dress": "dress",
+    "top": "top"
+  },
+  "productCategories": [
+    "Women",
+    "Men",
+    "Kids"
+  ]
+}
