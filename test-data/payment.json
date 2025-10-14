@@ -1,0 +1,16 @@
+{
+  "validCard": {
+    "nameOnCard": "John Doe",
+    "cardNumber": "4532015112830366",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2027"
+  },
+  "invalidCard": {
+    "nameOnCard": "Invalid User",
+    "cardNumber": "1111111111111111",
+    "cvc": "999",
+    "expiryMonth": "01",
+    "expiryYear": "2020"
+  }
+}
