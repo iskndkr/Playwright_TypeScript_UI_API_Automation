@@ -1,92 +1,133 @@
-# Playwright Automation Project
+# Playwright TypeScript UI & API Automation
 
-Bu proje, Playwright kullanarak UI ve API test otomasyonu yapmak için oluşturulmuştur.
+A comprehensive test automation framework built with Playwright and TypeScript for UI and API testing.
 
-## Proje Yapısı
+## Features
+
+- **UI Testing**: End-to-end browser automation tests
+- **API Testing**: RESTful API testing capabilities
+- **Page Object Model**: Maintainable and scalable test architecture
+- **Multi-browser Support**: Test across Chromium, Firefox, and WebKit
+- **Parallel Execution**: Fast test execution with parallel test runners
+- **Detailed Reporting**: HTML reports with screenshots and traces
+- **TypeScript**: Strong typing and better IDE support
+
+## Project Structure
 
 ```
 playwright_automation_project/
 ├── tests/
-│   ├── ui/              # UI testleri
-│   ├── api/             # API testleri
-│   └── fixtures/        # Test fixture'ları
-├── pages/               # Page Object Model sınıfları
-├── utils/               # Yardımcı fonksiyonlar
-├── config/              # Konfigürasyon dosyaları
-├── test-data/           # Test verileri
-├── playwright.config.ts # Playwright konfigürasyonu
-├── tsconfig.json        # TypeScript konfigürasyonu
-└── .env                 # Environment variables (gitignore'da)
+│   ├── ui/              # UI test suites
+│   │   ├── auth.spec.ts
+│   │   ├── cart.spec.ts
+│   │   ├── checkout.spec.ts
+│   │   ├── contact-us.spec.ts
+│   │   └── products.spec.ts
+│   └── api/             # API test suites
+│       ├── products-api.spec.ts
+│       └── user-api.spec.ts
+├── pages/               # Page Object Model classes
+├── utils/               # Utility functions and helpers
+├── config/              # Configuration files
+├── test-data/           # Test data files
+├── playwright.config.ts # Playwright configuration
+├── tsconfig.json        # TypeScript configuration
+└── .env                 # Environment variables (gitignored)
 ```
 
-## Kurulum
+## Prerequisites
 
-### 1. Bağımlılıkları yükleyin:
+- Node.js (v18 or higher)
+- npm or yarn package manager
+
+## Installation
+
+### 1. Clone the repository:
+```bash
+git clone https://github.com/iskndkr/Playwright_TypeScript_UI_API_Automation.git
+cd playwright_automation_project
+```
+
+### 2. Install dependencies:
 ```bash
 npm install
 ```
 
-### 2. Playwright browser'ları yükleyin:
+### 3. Install Playwright browsers:
 ```bash
 npx playwright install
 ```
 
-### 3. Environment variables ayarlayın:
-`.env` dosyasını düzenleyin ve gerekli değişkenleri ekleyin:
-```
-BASE_URL=https://your-app-url.com
+### 4. Configure environment variables:
+Edit the `.env` file and set the required variables:
+```env
+BASE_URL=https://automationexercise.com
 API_URL=https://your-api-url.com
 TIMEOUT=30000
 HEADLESS=false
 ```
 
-## Test Çalıştırma
+## Running Tests
 
-### Tüm testleri çalıştır:
+### Run all tests:
 ```bash
 npm test
 ```
 
-### Headed modda çalıştır (browser görünür):
+### Run tests in headed mode (browser visible):
 ```bash
 npm run test:headed
 ```
 
-### UI modda çalıştır (interaktif):
+### Run tests in UI mode (interactive):
 ```bash
 npm run test:ui
 ```
 
-### Debug modda çalıştır:
+### Run tests in debug mode:
 ```bash
 npm run test:debug
 ```
 
-### Belirli bir browser'da çalıştır:
+### Run tests on specific browsers:
 ```bash
 npm run test:chromium
 npm run test:firefox
 npm run test:webkit
 ```
 
-### Test raporunu görüntüle:
+### View test reports:
 ```bash
 npm run report
 ```
 
-## Test Yazma
+## Configuration
 
-### UI Test Örneği:
+The framework is configured to run tests with the following settings:
+
+- **Base URL**: `https://automationexercise.com`
+- **Browser Mode**: Non-headless (visible browser)
+- **Viewport**: Maximized window
+- **Parallel Execution**: Disabled (can be enabled in config)
+- **Screenshots**: Captured on test failure
+- **Videos**: Recorded on test failure
+- **Traces**: Captured on first retry
+
+You can modify these settings in [playwright.config.ts](playwright.config.ts).
+
+## Writing Tests
+
+### UI Test Example:
 ```typescript
 import { test, expect } from '@playwright/test';
 
-test('örnek UI testi', async ({ page }) => {
-  await page.goto('https://example.com');
-  await expect(page).toHaveTitle(/Example/);
+test('example UI test', async ({ page }) => {
+  await page.goto('https://automationexercise.com');
+  await expect(page).toHaveTitle(/Automation Exercise/);
 });
 ```
 
-### Page Object Model Kullanımı:
+### Page Object Model Example:
 ```typescript
 import { BasePage } from '@pages/BasePage';
 
@@ -99,11 +140,11 @@ export class LoginPage extends BasePage {
 }
 ```
 
-### API Test Örneği:
+### API Test Example:
 ```typescript
 import { test, expect } from '@playwright/test';
 
-test('örnek API testi', async ({ request }) => {
+test('example API test', async ({ request }) => {
   const response = await request.get('https://api.example.com/users');
   expect(response.status()).toBe(200);
   const body = await response.json();
@@ -113,27 +154,36 @@ test('örnek API testi', async ({ request }) => {
 
 ## Code Generation
 
-Playwright'ın code generation özelliğini kullanarak test oluşturabilirsiniz:
+Use Playwright's code generation feature to create tests interactively:
 ```bash
 npm run codegen
 ```
 
 ## Best Practices
 
-1. **Page Object Model kullanın**: Sayfaları ayrı sınıflar olarak modelleyin
-2. **Test verilerini ayırın**: test-data klasöründe saklayın
-3. **Fixtures kullanın**: Tekrar eden setup/teardown işlemleri için
-4. **Environment variables kullanın**: Hassas bilgileri .env dosyasında saklayın
-5. **Paralel test çalıştırın**: Performance için fullyParallel: true
-6. **Trace kullanın**: Hataları debug etmek için trace özelliğini aktif tutun
+1. **Use Page Object Model**: Encapsulate page elements and actions in separate classes
+2. **Separate test data**: Store test data in the `test-data` folder
+3. **Use fixtures**: Leverage Playwright fixtures for setup/teardown operations
+4. **Environment variables**: Store sensitive information in `.env` file
+5. **Parallel testing**: Enable `fullyParallel: true` for better performance
+6. **Use traces**: Keep trace enabled for debugging failed tests
+7. **Descriptive test names**: Write clear, descriptive test names and descriptions
+8. **Assertions**: Use Playwright's built-in assertions for better test stability
 
+## CI/CD Integration
 
-## Kaynaklar
+The framework is ready for CI/CD integration. On CI environments:
+- Tests run with 2 retries on failure
+- Parallel execution is disabled for stability
+- `test.only` is forbidden to prevent accidental commits
+
+## Resources
 
 - [Playwright Documentation](https://playwright.dev/)
 - [Playwright API Reference](https://playwright.dev/docs/api/class-playwright)
 - [Best Practices](https://playwright.dev/docs/best-practices)
+- [TypeScript Guide](https://playwright.dev/docs/test-typescript)
 
-## Lisans
+## License
 
 ISC
