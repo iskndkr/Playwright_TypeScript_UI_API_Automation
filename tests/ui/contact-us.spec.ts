@@ -66,10 +66,11 @@ test.describe('Contact Us Tests', () => {
 
     // Submit without filling anything
     await contactUsPage.submitButton.click();
-    await page.waitForTimeout(1000);
 
-    // If the form has validation, we should still be on the same page and the URL should not change
-    expect(page.url()).toBe(currentUrl);
+    // The browser should block the submit because the required email is missing
+    const emailIsValid = await contactUsPage.emailInput.evaluate((el: HTMLInputElement) => el.checkValidity());
+    expect(emailIsValid).toBe(false);
+    await expect(page).toHaveURL(currentUrl);
 
     // Check if form inputs are still visible (means we didn't submit successfully)
     await expect(contactUsPage.nameInput).toBeVisible();

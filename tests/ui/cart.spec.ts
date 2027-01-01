@@ -60,12 +60,9 @@ test.describe('Shopping Cart Tests', () => {
     // Remove product
     await cartPage.deleteProductByIndex(0);
 
-    // Wait for removal
-    await page.waitForTimeout(1000);
-
     // Verify cart is empty
-    const emptyCartText = await page.locator('body').textContent();
-    expect(emptyCartText).toContain('Cart is empty');
+    await expect(page.locator('#empty_cart')).toBeVisible();
+    await expect(page.locator('#empty_cart')).toContainText('Cart is empty');
   });
 
   test('should update cart with multiple products', async ({ page }) => {
@@ -74,12 +71,10 @@ test.describe('Shopping Cart Tests', () => {
     // Add first product
     await productsPage.addProductToCartByIndex(0);
     await productsPage.continueShopping();
-    await page.waitForTimeout(500);
 
     // Add second product
     await productsPage.addProductToCartByIndex(1);
     await productsPage.continueShopping();
-    await page.waitForTimeout(500);
 
     // Add third product
     await productsPage.addProductToCartByIndex(2);
@@ -96,7 +91,6 @@ test.describe('Shopping Cart Tests', () => {
     // Add same product multiple times
     await productsPage.addProductToCartByIndex(0);
     await productsPage.continueShopping();
-    await page.waitForTimeout(500);
 
     await productsPage.addProductToCartByIndex(0);
     await productsPage.viewCart();

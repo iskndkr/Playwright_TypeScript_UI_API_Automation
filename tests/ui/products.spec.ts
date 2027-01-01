@@ -35,7 +35,7 @@ test.describe('Product Tests', () => {
     await productsPage.searchProduct(searchQuery);
 
     // Wait for search results
-    await page.waitForTimeout(1000);
+    await expect(page.locator('.features_items .title')).toHaveText(/searched products/i);
 
     // Verify searched products are displayed
     await expect(page.locator('.features_items')).toBeVisible();
@@ -89,9 +89,6 @@ test.describe('Product Tests', () => {
     await productsPage.addProductToCartByIndex(0);
     await productsPage.continueShopping();
 
-    // Wait a bit
-    await page.waitForTimeout(500);
-
     // Add second product
     await productsPage.addProductToCartByIndex(1);
     await productsPage.continueShopping();
@@ -122,7 +119,7 @@ test.describe('Product Tests', () => {
     await productsPage.searchProduct('NonExistentProduct12345');
 
     // Wait for search results
-    await page.waitForTimeout(1000);
+    await expect(page.locator('.features_items .title')).toHaveText(/searched products/i);
 
     // Verify no products found or empty results
     const productsCount = await productsPage.getProductsCount();

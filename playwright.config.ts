@@ -43,8 +43,8 @@ export default defineConfig({
     /* Navigation timeout */
     navigationTimeout: 30000,
 
-    /* Run tests in headed mode (browser visible) */
-    headless: false,
+    /* Headless by default, so the tests also run in CI. Set HEADLESS=false to see the browser. */
+    headless: process.env.HEADLESS !== 'false',
 
     /* Launch browser in fullscreen/maximized mode */
     viewport: null,

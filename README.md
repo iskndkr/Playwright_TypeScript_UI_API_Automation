@@ -30,6 +30,8 @@ playwright_automation_project/
 ├── utils/               # Utility functions and helpers
 ├── config/              # Configuration files
 ├── test-data/           # Test data files
+├── .github/workflows/   # GitHub Actions workflow
+├── .env.example         # Example environment variables
 ├── playwright.config.ts # Playwright configuration
 ├── tsconfig.json        # TypeScript configuration
 └── .env                 # Environment variables (gitignored)
@@ -59,13 +61,12 @@ npx playwright install
 ```
 
 ### 4. Configure environment variables:
-Edit the `.env` file and set the required variables:
-```env
-BASE_URL=https://automationexercise.com
-API_URL=https://your-api-url.com
-TIMEOUT=30000
-HEADLESS=false
+Copy the example file and change the values if you need to:
+```bash
+cp .env.example .env
 ```
+
+Set `HEADLESS=false` to see the browser while the tests run.
 
 ## Running Tests
 
@@ -106,7 +107,7 @@ npm run report
 The framework is configured to run tests with the following settings:
 
 - **Base URL**: `https://automationexercise.com`
-- **Browser Mode**: Non-headless (visible browser)
+- **Browser Mode**: Headless by default (`HEADLESS=false` shows the browser)
 - **Viewport**: Maximized window
 - **Parallel Execution**: Disabled (can be enabled in config)
 - **Screenshots**: Captured on test failure
@@ -172,7 +173,7 @@ npm run codegen
 
 ## CI/CD Integration
 
-The framework is ready for CI/CD integration. On CI environments:
+The [GitHub Actions workflow](.github/workflows/playwright.yml) runs the tests in Chromium on every push and pull request to `main`, and can be started by hand. The HTML report is kept as an artifact for 14 days. On CI:
 - Tests run with 2 retries on failure
 - Parallel execution is disabled for stability
 - `test.only` is forbidden to prevent accidental commits
