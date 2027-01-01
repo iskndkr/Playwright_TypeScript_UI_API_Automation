@@ -11,7 +11,27 @@ permissions:
   contents: read
 
 jobs:
+  # The demo site sometimes shows a bot check to GitHub's machines instead of its pages.
+  # Nothing can be tested then. Any other problem with the site still fails the tests.
+  site-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      blocked: ${{ steps.check.outputs.blocked }}
+    steps:
+      - id: check
+        run: |
+          body=$(curl -s --max-time 60 https://automationexercise.com/api/productsList || true)
+          if grep -q "request is being verified" <<< "$body"; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Tests did not run::automationexercise.com showed a bot check to this machine. Re-run the workflow to try again."
+          else
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: site-check
+    if: needs.site-check.outputs.blocked != 'true'
     # Playwright 1.56 has no browser build for Ubuntu 26.04, which ubuntu-latest now uses
     runs-on: ubuntu-24.04
     timeout-minutes: 30
