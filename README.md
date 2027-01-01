@@ -8,6 +8,7 @@ A comprehensive test automation framework built with Playwright and TypeScript f
 - **API Testing**: RESTful API testing capabilities
 - **Page Object Model**: Maintainable and scalable test architecture
 - **Multi-browser Support**: Test across Chromium, Firefox, and WebKit
+- **Ads**: Google ads on the demo site are blocked, because they can cover the page header and stop clicks
 - **Parallel Execution**: Fast test execution with parallel test runners
 - **Detailed Reporting**: HTML reports with screenshots and traces
 - **TypeScript**: Strong typing and better IDE support
