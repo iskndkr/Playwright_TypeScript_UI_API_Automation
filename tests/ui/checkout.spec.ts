@@ -91,9 +91,7 @@ test.describe('Checkout Process Tests', () => {
     await paymentPage.confirmPayment();
 
     // 8. Verify order success
-    await page.waitForTimeout(2000);
-    const successMessage = await page.locator('p').first().textContent();
-    expect(successMessage).toContain('Congratulations! Your order has been confirmed!');
+    await expect(page.getByText('Congratulations! Your order has been confirmed!')).toBeVisible();
   });
 
   test('should prompt login when checking out as guest', async ({ page }) => {
@@ -106,8 +104,7 @@ test.describe('Checkout Process Tests', () => {
     await cartPage.proceedToCheckout();
 
     // Verify modal or redirect to login
-    const modalOrLoginVisible = await page.locator('text=/Register|Login/').isVisible();
-    expect(modalOrLoginVisible).toBeTruthy();
+    await expect(page.getByRole('link', { name: 'Register / Login', exact: true })).toBeVisible();
   });
 
   test('should display correct delivery address in checkout', async ({ page }) => {
@@ -191,7 +188,6 @@ test.describe('Checkout Process Tests', () => {
     await homePage.clickProducts();
     await productsPage.addProductToCartByIndex(0);
     await productsPage.continueShopping();
-    await page.waitForTimeout(500);
     await productsPage.addProductToCartByIndex(1);
     await productsPage.viewCart();
 
@@ -202,8 +198,8 @@ test.describe('Checkout Process Tests', () => {
     await cartPage.proceedToCheckout();
 
     // Verify order summary
-    const checkoutItems = await page.locator('#cart_info_table tbody tr').count();
-    expect(checkoutItems).toBe(cartItemsCount);
+    await expect(page).toHaveURL(/.*checkout/);
+    await expect(page.locator('#cart_info tr[id^="product-"]')).toHaveCount(cartItemsCount);
   });
 
   test('should allow adding comment in checkout', async ({ page }) => {

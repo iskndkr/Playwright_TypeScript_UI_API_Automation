@@ -37,15 +37,20 @@ export class ProductsPage extends BasePage {
   async addProductToCartByIndex(index: number) {
     const product = this.productsList.nth(index);
     await product.hover();
-    await product.locator('.add-to-cart').click();
+    // Each card has two "Add to cart" buttons; the overlay one is shown on hover
+    await product.locator('.product-overlay .add-to-cart').click();
+    await this.continueShoppingButton.waitFor({ state: 'visible' });
   }
 
   async continueShopping() {
     await this.continueShoppingButton.click();
+    // The next product can only be clicked once the modal has closed
+    await this.continueShoppingButton.waitFor({ state: 'hidden' });
   }
 
   async viewCart() {
     await this.viewCartLink.click();
+    await this.page.waitForURL('**/view_cart');
   }
 
   async getProductNameByIndex(index: number): Promise<string> {

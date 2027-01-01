@@ -13,8 +13,8 @@ export class HomePage extends BasePage {
     super(page);
     this.loginLink = page.locator('a[href="/login"]');
     this.signupLink = page.locator('a[href="/login"]');
-    this.productsLink = page.locator('a[href="/products"]');
-    this.cartLink = page.locator('a[href="/view_cart"]');
+    this.productsLink = page.locator('#header a[href="/products"]');
+    this.cartLink = page.locator('#header a[href="/view_cart"]');
     this.logoutLink = page.locator('a[href="/logout"]');
     this.loggedInUserText = page.locator('li:has-text("Logged in as")');
   }
