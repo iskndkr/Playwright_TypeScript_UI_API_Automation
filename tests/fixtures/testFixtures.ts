@@ -1,19 +1,11 @@
 import { test as base } from '@playwright/test';
 
-type MyFixtures = {
-  // Add your custom fixtures here
-  // Example: customPage: Page;
-};
-
-export const test = base.extend<MyFixtures>({
-  // Define your fixtures here
-  // Example:
-  // customPage: async ({ page }, use) => {
-  //   // Setup
-  //   await page.goto('https://example.com');
-  //   await use(page);
-  //   // Teardown
-  // },
+export const test = base.extend({
+  // Google ads can cover the page header and block clicks, so they are not loaded.
+  page: async ({ page }, use) => {
+    await page.route(/googlesyndication\.com|doubleclick\.net/, (route) => route.abort());
+    await use(page);
+  },
 });
 
 export { expect } from '@playwright/test';
