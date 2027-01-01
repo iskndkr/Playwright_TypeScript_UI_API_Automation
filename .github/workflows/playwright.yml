@@ -11,50 +11,51 @@ permissions:
   contents: read
 
 jobs:
-  # The demo site sometimes shows a bot check to GitHub's machines instead of its pages.
-  # Nothing can be tested then. Any other problem with the site still fails the tests.
-  site-check:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      blocked: ${{ steps.check.outputs.blocked }}
-    steps:
-      - id: check
-        run: |
-          body=$(curl -s --max-time 60 https://automationexercise.com/api/productsList || true)
-          if grep -q "request is being verified" <<< "$body"; then
-            echo "blocked=true" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Tests did not run::automationexercise.com showed a bot check to this machine. Re-run the workflow to try again."
-          else
-            echo "blocked=false" >> "$GITHUB_OUTPUT"
-          fi
-
   test:
-    needs: site-check
-    if: needs.site-check.outputs.blocked != 'true'
     # Playwright 1.56 has no browser build for Ubuntu 26.04, which ubuntu-latest now uses
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
+      # The demo site sometimes shows a bot check to GitHub's machines instead of its pages.
+      # Nothing can be tested then, so the other steps are skipped. This has to run in the same
+      # job as the tests, because each job gets its own machine and IP address.
+      # Any other problem with the site still fails the tests.
+      - name: Check that the site is not blocking this machine
+        id: site
+        run: |
+          body=$(curl -s --max-time 60 https://automationexercise.com/api/productsList || true)
+          if grep -q "request is being verified" <<< "$body"; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Tests did not run::automationexercise.com showed a bot check to this machine. Re-run the workflow to try again."
+            echo "**Tests did not run.** automationexercise.com showed a bot check to this machine." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.site.outputs.blocked != 'true'
 
       - uses: actions/setup-node@v4
+        if: steps.site.outputs.blocked != 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: Install dependencies
+        if: steps.site.outputs.blocked != 'true'
         run: npm ci
 
       - name: Install Chromium
+        if: steps.site.outputs.blocked != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Run tests
+        if: steps.site.outputs.blocked != 'true'
         run: npm run test:chromium
 
       - name: Upload HTML report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.site.outputs.blocked != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
